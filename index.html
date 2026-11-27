@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エネルギーアート年賀状</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, festive, quiet — a New Year greeting from an artist
+   IDEA: a folded nengajo card that opens into a small ritual of three questions
+   PICTURE: じゅんじゅん's art itself (or a soft generated stand-in) filling the card
+   COLOUR and TYPE: sakura pink, young-leaf lime, sky aqua, gold leaf on white; Shippori Mincho + Zen Maru Gothic
+   LAYOUT: one card centred on screen, phone-first; result shows the art in a phone frame */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f4,#241a20);--card:light-dark(#fffdfb,#2f2329);--ink:light-dark(#5f3f43,#f6e7e9);--soft:light-dark(#8d6c70,#cdb3b7);--pink:#f2a3b6;--lime:#cfe98a;--aqua:#b6e3ea;--gold:#c59a3e;--line:light-dark(#efdfe2,#4a3740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:grid;place-items:center;padding:20px 14px}
+.card{width:min(440px,100%);background:var(--card);border-radius:22px;box-shadow:0 18px 50px -20px rgba(150,80,95,.45);overflow:hidden;position:relative}
+.view{display:none;padding:28px 24px 30px}.view.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+h1,h2{font-family:"Shippori Mincho",serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:40px;letter-spacing:.12em}h2{font-size:26px}
+p{margin:.6em 0}.small{font-size:13px;color:var(--soft)}
+.cover{padding:0;aspect-ratio:3/4.2;position:relative}
+.cover canvas,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:34px 26px 28px;color:#5f3f43}
+.cover .yr{font-family:"Shippori Mincho",serif;font-size:18px;letter-spacing:.3em}
+.cover .from{background:rgba(255,253,251,.82);border-radius:16px;padding:14px 16px;backdrop-filter:blur(4px)}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:999px;background:#d9798d;color:#fff;font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer;margin-top:14px;letter-spacing:.06em}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:#d9798d}
+.qn{font-size:13px;color:var(--soft);text-align:center;margin:0 0 4px}
+.q h2{text-align:center;margin-bottom:20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:10px 0;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:500 17px "Zen Maru Gothic",sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px)}
+.opt .sw{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.opt small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.phone{width:62%;margin:4px auto 18px;aspect-ratio:9/19.5;border-radius:30px;padding:7px;background:#3a2b30;box-shadow:0 14px 30px -12px rgba(80,40,50,.5)}
+.phone.pc{width:100%;aspect-ratio:16/10;border-radius:12px;padding:6px}
+.phone .scr{width:100%;height:100%;border-radius:24px;overflow:hidden;position:relative;background:#fff}
+.phone.pc .scr{border-radius:7px}
+.scr canvas,.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.res-title{text-align:center;font-size:22px}.code{font-size:13px;color:var(--soft);text-align:center;margin:2px 0 10px}
+.msg{text-align:center;font-family:"Shippori Mincho",serif;font-size:17px;line-height:1.9;margin:10px 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:4px;border-radius:999px;margin:14px 0 4px}
+.seg button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.cta{margin-top:22px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(242,163,182,.25),rgba(207,233,138,.25),rgba(182,227,234,.3))}
+.cta h3{margin:0 0 4px;font-family:"Shippori Mincho",serif;font-size:18px}
+.sheet{position:fixed;inset:0;background:rgba(40,25,30,.6);display:none;place-items:center;padding:16px;z-index:9}
+.sheet.on{display:grid}.sheet .in{background:var(--card);border-radius:20px;padding:18px;width:min(420px,100%);max-height:92vh;overflow:auto;text-align:center}
+.sheet img{width:100%;border-radius:12px;display:block;margin:10px 0}
+.list{width:min(960px,100%)}.list .card{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:16px}
+.cell{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.cell canvas,.cell img{width:100%;aspect-ratio:9/16;display:block;object-fit:cover}
+.cell div{padding:8px 10px;line-height:1.5}.cell b{font-size:14px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<main class="card" id="app">
+  <section class="view cover on" id="v0">
+    <canvas id="coverArt"></canvas>
+    <div class="txt">
+      <div><div class="yr">二〇二七</div><h1>謹賀新年</h1></div>
+      <div class="from">
+        <p style="margin:0 0 4px"><b id="senderLine"></b></p>
+        <p class="small" style="margin:0;color:#7d5a5e">あなただけのエネルギーアートが入っています</p>
+        <button class="btn" id="open">ひらく</button>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="v1">
+    <h2 style="text-align:center">あけまして<br>おめでとうございます</h2>
+    <p style="text-align:center;margin-top:16px">旧年中はありがとうございました。<br>本年もどうぞよろしくお願いいたします。</p>
+    <p style="text-align:center">3つの質問に答えると、<br>あなたのための2027年の<br>エネルギーアートが届きます。</p>
+    <button class="btn" id="start">はじめる</button>
+    <p class="small" style="text-align:center">所要時間 30秒ほど</p>
+  </section>
+  <section class="view q" id="vq"></section>
+  <section class="view" id="vr"></section>
+</main>
+
+<div class="sheet" id="sheet"><div class="in">
+  <h2 style="font-size:20px">壁紙を保存</h2>
+  <p class="small" id="saveHint">画像を長押しして「写真に保存」を選んでください。</p>
+  <img id="saveImg" alt="あなたのエネルギーアート壁紙">
+  <button class="btn ghost" id="closeSheet">とじる</button>
+</div></div>
+
+<script>
+{
+/* ===== 設定（ここを書き換えます） ===== */
+const SENDER = "エネルギーアーティスト じゅんじゅん";
+const CTA_URL = "https://lin.ee/";   // 目的別アートの申込先（LINE公式など）に差し替え
+const ART_DIR = "art/";              // じゅんじゅんの作品：art/A1a.jpg のように27枚置く
+
+const Q = [
+  {t:"2027年、いちばん大切にしたいことは？", o:[
+    {k:"A",l:"仕事・夢",s:"やりたいことを形に",w:"夢",m:"思い描く未来へ、一歩ずつ近づく一年に。"},
+    {k:"B",l:"家族・人とのつながり",s:"大切な人との時間",w:"絆",m:"大切な人とのご縁が、あたたかく巡る一年に。"},
+    {k:"C",l:"自分自身・心と体",s:"自分をいたわる",w:"和",m:"あなたの心と体が、やさしく満たされる一年に。"}]},
+  {t:"今の気分にいちばん近い色は？", o:[
+    {k:"1",l:"桜のピンク",s:"ときめき・やさしさ",w:"桜",c:["#f4a3b8","#fbd3dc","#cfe98a"]},
+    {k:"2",l:"若葉のグリーン",s:"はじまり・のびやか",w:"若葉",c:["#c9e77c","#e6f5bd","#f4b6c4"]},
+    {k:"3",l:"空の水色",s:"すっきり・おだやか",w:"空",c:["#a9dfe8","#d8f1f4","#f6c0cc"]}]},
+  {t:"今年のあなたに届けたいエネルギーは？", o:[
+    {k:"a",l:"勇気・前に進む力",s:"新しい一歩に",w:"勇気",m:"新しい扉をひらく光を、そっと添えて。"},
+    {k:"b",l:"安らぎ・癒し",s:"ほっとひと息",w:"安らぎ",m:"ほっと息をつける時間を、そっと添えて。"},
+    {k:"c",l:"豊かさ・めぐり",s:"よい流れを呼ぶ",w:"豊かさ",m:"めぐりめぐる豊かさを、そっと添えて。"}]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ans=[],step=0,mode="phone";
+
+/* ===== 仮アート（じゅんじゅんの作品が無いときだけ表示） ===== */
+function rng(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>((h=Math.imul(h^h>>>15,2246822507),h=Math.imul(h^h>>>13,3266489909),(h^=h>>>16)>>>0)/4294967296)}
+function paint(cv,W,H,code){
+  cv.width=W;cv.height=H;const x=cv.getContext("2d"),r=rng(code);
+  const col=(Q[1].o.find(o=>o.k===code[1])||Q[1].o[0]).c, e=code[2], m=Math.min(W,H), M=Math.max(W,H);
+  x.fillStyle="#fffdfb";x.fillRect(0,0,W,H);
+  const blobs=[...col,col[0],"#ffffff",col[1],col[2]];
+  blobs.forEach((c,i)=>{const bx=r()*W,by=r()*H,rad=M*(.25+r()*.35);const g=x.createRadialGradient(bx,by,0,bx,by,rad);g.addColorStop(0,c+"dd");g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,W,H)});
+  x.save();x.globalAlpha=.35;x.lineCap="round";
+  for(let i=0;i<5;i++){x.strokeStyle=blobs[i%blobs.length];x.lineWidth=m*(.12+r()*.12);x.beginPath();const y0=r()*H;x.moveTo(-50,y0);x.bezierCurveTo(W*.3,y0-H*(.3*r()),W*.7,y0+H*(.3*r()),W+50,y0-H*.2*r());x.stroke()}
+  x.restore();
+  const flakes=e==="c"?260:e==="a"?150:90;
+  for(let i=0;i<flakes;i++){const fy=r()*H,fx=(r()*W*.7+W*.15+Math.sin(fy/H*6+r())*W*.35+W)%W,s=m*(.002+r()*.009);
+    const g=x.createLinearGradient(fx-s,fy-s,fx+s,fy+s);g.addColorStop(0,"#f3dc8c");g.addColorStop(.5,"#c59a3e");g.addColorStop(1,"#e9c86a");
+    x.fillStyle=g;x.globalAlpha=.55+r()*.45;x.beginPath();x.ellipse(fx,fy,s,s*(.6+r()*.6),r()*3,0,7);x.fill()}
+  x.globalAlpha=1;
+  for(let i=0;i<120;i++){x.fillStyle="rgba(255,255,255,"+(.4+r()*.5)+")";x.beginPath();x.arc(r()*W,r()*H,m*(.002+r()*.006),0,7);x.fill()}
+  const orbs=e==="a"?[[.3,.24],[.48,.52]]:e==="b"?[[.5,.42]]:[[.28,.3],[.66,.46],[.42,.7]];
+  orbs.forEach(([ox,oy],i)=>{const px=W*(ox+(r()-.5)*.08),py=H*(oy+(r()-.5)*.06),rad=m*(e==="b"?.13:.075);
+    const g=x.createRadialGradient(px,py,0,px,py,rad*1.9);g.addColorStop(0,"#ffffff");g.addColorStop(.48,"#fffaf6");g.addColorStop(.62,"#f58f86");g.addColorStop(.78,"rgba(245,143,134,.35)");g.addColorStop(1,"rgba(245,143,134,0)");
+    x.fillStyle=g;x.beginPath();x.arc(px,py,rad*1.9,0,7);x.fill()});
+}
+/* 作品があれば表示、無ければ仮アート */
+function artInto(box,code,W,H){
+  box.innerHTML="";const img=new Image();img.alt="エネルギーアート "+code;
+  img.onload=()=>{box.innerHTML="";box.appendChild(img)};
+  const cv=document.createElement("canvas");paint(cv,W,H,code);box.appendChild(cv);
+  img.src=ART_DIR+code+".jpg";
+}
+function render(W,H,code){return new Promise(res=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");const img=new Image();
+  img.onload=()=>{const s=Math.max(W/img.width,H/img.height);x.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);res(cv)};
+  img.onerror=()=>{paint(cv,W,H,code);res(cv)};img.src=ART_DIR+code+".jpg"})}
+
+/* ===== 画面 ===== */
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));window.scrollTo(0,0)}
+function question(){
+  const q=Q[step];
+  $("vq").innerHTML=`<div class="dots">${Q.map((_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>
+  <p class="qn">質問 ${step+1} / 3</p><h2>${esc(q.t)}</h2>
+  ${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="sw" style="background:${o.c?`radial-gradient(circle at 35% 35%,#fff,${o.c[0]})`:["radial-gradient(circle at 35% 35%,#fff,#f2a3b6)","radial-gradient(circle at 35% 35%,#fff,#cfe98a)","radial-gradient(circle at 35% 35%,#fff,#b6e3ea)"][i]}"></span><span>${esc(o.l)}<small>${esc(o.s)}</small></span></button>`).join("")}
+  ${step?`<button class="btn ghost" id="back">ひとつ前へ</button>`:""}`;
+  show("vq");$("vq").querySelector(".opt").focus({preventScroll:true});
+}
+function result(){
+  const [a,b,c]=ans.map((i,n)=>Q[n].o[i]),code=a.k+b.k+c.k;
+  $("vr").innerHTML=`<h2 class="res-title">${esc(b.w)} × ${esc(a.w)} × ${esc(c.w)}</h2>
+  <p class="code">あなたのアート No.${esc(code)}</p>
+  <div class="seg" role="tablist"><button data-m="phone" class="${mode==="phone"?"on":""}">スマホ壁紙</button><button data-m="pc" class="${mode==="pc"?"on":""}">PC壁紙</button></div>
+  <div class="phone ${mode==="pc"?"pc":""}" style="margin-top:14px"><div class="scr" id="scr"></div></div>
+  <p class="msg">${esc(a.m)}<br>${esc(c.m)}</p>
+  <p class="small" style="text-align:center">${esc(SENDER)}</p>
+  <button class="btn" id="save">壁紙を保存する</button>
+  <button class="btn ghost" id="again">もう一度えらぶ</button>
+  <div class="cta"><h3>目的別のエネルギーアート</h3>
+  <p class="small" style="margin:0 0 4px">開運・厄除け・商売繁盛・合格祈願など、あなたの願いに合わせてお描きします。お守りセットもあります。</p>
+  <a class="btn" style="text-align:center;line-height:52px;text-decoration:none" href="${esc(CTA_URL)}">詳しく見る</a></div>`;
+  artInto($("scr"),code,mode==="pc"?960:540,mode==="pc"?600:1170);
+  show("vr");
+}
+
+/* ===== 27通り一覧（#list）：じゅんじゅんへの制作リスト ===== */
+function list(){
+  document.body.classList.add("list");
+  const cells=[];Q[0].o.forEach(a=>Q[1].o.forEach(b=>Q[2].o.forEach(c=>cells.push([a,b,c]))));
+  $("app").innerHTML=`<div style="padding:24px"><h2>制作リスト　27通り</h2>
+  <p class="small">ファイル名どおりに art フォルダへ入れると、アプリに自動で表示されます。推奨サイズ：縦 1179×2556px（PC用にも切り抜きます）。今は仮アートを表示中。</p>
+  <div class="grid">${cells.map(([a,b,c])=>`<div class="cell"><span data-c="${a.k+b.k+c.k}"></span><div><b>No.${a.k+b.k+c.k}</b><br>${esc(b.l)}<br>${esc(a.l)}<br>${esc(c.l)}<br><span class="small">${ART_DIR}${a.k+b.k+c.k}.jpg</span></div></div>`).join("")}</div></div>`;
+  document.querySelectorAll("[data-c]").forEach(s=>{const d=document.createElement("div");d.style.cssText="position:relative;aspect-ratio:9/16";s.replaceWith(d);artInto(d,s.dataset.c,270,480)});
+}
+
+/* ===== イベント ===== */
+$("senderLine").textContent=SENDER+" より";
+const cv0=$("coverArt");paint(cv0,660,924,"B1c");
+$("open").onclick=()=>show("v1");
+$("start").onclick=()=>{ans=[];step=0;question()};
+$("vq").onclick=e=>{const o=e.target.closest(".opt");if(o){ans[step]=+o.dataset.i;step++;step<3?question():result()}else if(e.target.id==="back"){step--;question()}};
+$("vr").onclick=async e=>{
+  const m=e.target.closest("[data-m]");if(m){mode=m.dataset.m;result();return}
+  if(e.target.id==="again"){ans=[];step=0;question()}
+  if(e.target.id==="save"){
+    const code=ans.map((i,n)=>Q[n].o[i].k).join(""),cv=await render(mode==="pc"?2560:1179,mode==="pc"?1440:2556,code);
+    const url=cv.toDataURL("image/jpeg",.92),name="energy-art-"+code+"-"+mode+".jpg";
+    const dl=window.claude&&window.claude.use?await window.claude.use("downloads").catch(()=>null):null;
+    if(dl){const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92));
+      try{await dl.save({filename:name,data:blob});return}catch(err){if(err&&err.code==="declined")return}}
+    else{try{const a=document.createElement("a");a.href=url;a.download=name;a.click()}catch(_){}}
+    $("saveImg").src=url;
+    $("saveHint").textContent=mode==="pc"?"画像を右クリック（スマホは長押し）して保存し、壁紙に設定してください。":"画像を長押しして「写真に保存」を選び、壁紙に設定してください。";
+    $("sheet").classList.add("on");
+  }
+};
+$("closeSheet").onclick=()=>$("sheet").classList.remove("on");
+$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")};
+const route=()=>{if(location.hash==="#list")list()};
+route();addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>
